@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scoobiee Mall</title>
+
+<style>
+
+body {
+font-family: Arial, sans-serif;
+margin: 0;
+background: linear-gradient(135deg,#667eea,#764ba2);
+color: white;
+text-align: center;
+}
+
+/* Header */
+header {
+background: rgba(0,0,0,0.6);
+padding: 20px;
+}
+
+header h1 {
+margin: 0;
+font-size: 40px;
+}
+
+nav button {
+margin: 10px;
+padding: 10px 20px;
+border: none;
+background: orange;
+color: white;
+font-size: 16px;
+cursor: pointer;
+border-radius: 5px;
+}
+
+/* Table styles */
+table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 20px;
+}
+
+th, td {
+border: 1px solid #ddd;
+padding: 8px;
+text-align: left;
+}
+
+th {
+background-color: #f2f2f2;
+}
+
+/* Home Section */
+#home {
+padding: 100px 20px;
+}
+
+#home h2 {
+font-size: 32px;
+}
+
+/* Forms */
+.form-container {
+display: none;
+background: white;
+color: black;
+width: 300px;
+margin: 20px auto;
+padding: 20px;
+border-radius: 10px;
+}
+
+input {
+width: 90%;
+padding: 10px;
+margin: 10px;
+}
+
+button.submit {
+background: #667eea;
+color: white;
+border: none;
+padding: 10px;
+width: 95%;
+cursor: pointer;
+}
+
+/* Success message */
+#message {
+margin-top: 20px;
+font-weight: bold;
+}
+
+footer {
+margin-top: 50px;
+padding: 20px;
+background: rgba(0,0,0,0.6);
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+<h1>🛍 Scoobiee Mall</h1>
+
+<p>Your Favorite Shopping Destination</p>
+
+<nav>
+<button onclick="showHome()">Home</button>
+<button onclick="showRegister()">Register</button>
+<button onclick="showLogin()">Login</button>
+</nav>
+
+</header>
+
+<!-- Home -->
+<section id="home">
+
+<h2>Welcome to Scoobiee Mall</h2>
+
+<p>Best place for shopping Clothes, Electronics, Shoes and more!</p>
+
+<button onclick="showRegister()">Join Now</button>
+
+</section>
+
+<!-- Register Form -->
+<div class="form-container" id="registerForm">
+
+<h2>Register</h2>
+
+<input type="text" id="regName" placeholder="Full Name">
+
+<input type="email" id="regEmail" placeholder="Email">
+
+<input type="password" id="regPassword" placeholder="Password">
+
+<button class="submit" onclick="register()">Register</button>
+
+</div>
+
+<!-- Login Form -->
+<div class="form-container" id="loginForm">
+
+<h2>Login</h2>
+
+<input type="email" id="loginEmail" placeholder="Email">
+
+<input type="password" id="loginPassword" placeholder="Password">
+
+<button class="submit" onclick="login()">Login</button>
+
+</div>
+
+<div id="message"></div>
+
+<footer>
+
+<p>© 2026 Scoobiee Mall | All Rights Reserved</p>
+
+</footer>
+
+<script>
+
+// store users
+let users = [];
+
+function showHome(){
+
+document.getElementById("home").style.display="block";
+document.getElementById("registerForm").style.display="none";
+document.getElementById("loginForm").style.display="none";
+document.getElementById("message").innerHTML="";
+
+}
+
+function showRegister(){
+
+document.getElementById("home").style.display="none";
+document.getElementById("registerForm").style.display="block";
+document.getElementById("loginForm").style.display="none";
+document.getElementById("message").innerHTML="";
+
+}
+
+function showLogin(){
+
+document.getElementById("home").style.display="none";
+document.getElementById("registerForm").style.display="none";
+document.getElementById("loginForm").style.display="block";
+document.getElementById("message").innerHTML="";
+
+}
+
+// Register function
+function register(){
+
+let name=document.getElementById("regName").value;
+let email=document.getElementById("regEmail").value;
+let password=document.getElementById("regPassword").value;
+
+if(name && email && password){
+
+users.push({name,email,password});
+
+document.getElementById("message").innerHTML=
+"✅ Registration successful!";
+
+showLogin();
+
+}else{
+
+document.getElementById("message").innerHTML=
+"❌ Please fill all fields";
+
+}
+
+}
+
+// Login function
+function login(){
+
+let email=document.getElementById("loginEmail").value;
+let password=document.getElementById("loginPassword").value;
+
+let user=users.find(u=>u.email===email && u.password===password);
+
+if(user){
+
+document.getElementById("message").innerHTML=
+"🎉 Welcome "+user.name+" to Scoobiee Mall!";
+
+showHome();
+
+}else{
+
+document.getElementById("message").innerHTML=
+"❌ Invalid login";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
